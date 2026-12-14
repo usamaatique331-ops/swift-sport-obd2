@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.swiftsport.obd'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.swiftsport.obd'
+        minSdk 24
+        targetSdk 34          // 34 keeps the classic (non edge-to-edge) window layout
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // sideload-ready; swap for your own keystore to publish
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+// no third-party dependencies on purpose: the whole UI is bundled web assets in a WebView
